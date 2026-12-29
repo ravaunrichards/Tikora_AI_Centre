@@ -8,6 +8,7 @@ test("capability grants are bound to subject, scope, and expiry", () => {
   assert.equal(canUseCapability(grant, "u2", "notes.read", "n1", 1000), false);
   assert.equal(canUseCapability(grant, "u1", "notes.read", "n2", 1000), false);
   assert.equal(canUseCapability(grant, "u1", "notes.read", "n1", 5000), false);
+  assert.equal(canUseCapability({ ...grant, revokedAt: 9000 }, "u1", "notes.read", "n1", 1000), false);
 });
 
 test("task state machine rejects invalid transitions and preserves monotonic time", () => {
