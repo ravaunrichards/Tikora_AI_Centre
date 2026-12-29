@@ -51,7 +51,7 @@ export function canUseCapability(
     && grant.capability === capability
     && grant.resourceScope.includes(resource)
     && grant.expiresAt > now
-    && (grant.revokedAt === undefined || grant.revokedAt > now);
+    && grant.revokedAt === undefined;
 }
 
 export function transitionTask(
